@@ -3,10 +3,12 @@ import { computed, onMounted, ref } from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
 import { ArrowLeft, ExternalLink } from 'lucide-vue-next'
 import { getArticlesWithFallback } from '@/services/articleService'
+import { findCve, type CveEntry } from '@/services/vulnerabilityService'
 import type { Article } from '@/types/article'
 
 const route = useRoute()
 const article = ref<Article | null>(null)
+const cve = ref<CveEntry | null>(null)
 const loading = ref(true)
 
 const platformLabels: Record<string, string> = {
@@ -47,8 +49,12 @@ function labelFor(value: string, labels: Record<string, string>) {
 }
 
 onMounted(async () => {
-  const articles = await getArticlesWithFallback()
-  article.value = articles.find((item) => item.id === route.params.id) ?? null
+  const id = String(route.params.id ?? '')
+  cve.value = findCve(id)
+  if (!cve.value) {
+    const articles = await getArticlesWithFallback()
+    article.value = articles.find((item) => item.id === id) ?? null
+  }
   loading.value = false
 })
 </script>
@@ -62,6 +68,31 @@ onMounted(async () => {
       </RouterLink>
 
       <p v-if="loading" class="text-slate-400">Ładowanie szczegółów...</p>
+
+      <section
+        v-else-if="cve"
+        class="rounded-xl border border-slate-800 bg-slate-900 p-6"
+        aria-label="Szczegóły podatności CVE"
+      >
+        <span class="rounded-md bg-red-500/10 px-2 py-1 text-xs text-red-400">{{ cve.severity }}</span>
+        <h1 class="mt-4 text-2xl font-bold leading-snug">{{ cve.name }}</h1>
+        <p class="mt-2 text-sm text-blue-400">{{ cve.id }}</p>
+        <p class="mt-5 leading-relaxed text-slate-300">{{ cve.description }}</p>
+        <div class="mt-6 rounded-lg border border-slate-800 bg-slate-950 p-5">
+          <h2 class="font-semibold">Wyjaśnienie</h2>
+          <p class="mt-2 text-sm leading-relaxed text-slate-300">{{ cve.explanation }}</p>
+        </div>
+        <a
+          v-if="cve.cveUrl"
+          :href="cve.cveUrl"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="mt-6 inline-flex items-center gap-2 rounded-lg bg-blue-500/10 px-4 py-2 text-sm text-blue-400"
+        >
+          Zobacz wpis CVE
+          <ExternalLink :size="15" />
+        </a>
+      </section>
 
       <section
         v-else-if="article"

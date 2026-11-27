@@ -10,6 +10,7 @@ import SettingsView from '@/views/SettingsView.vue'
 import DetailView from '@/views/DetailView.vue'
 import MessagesView from '@/views/MessagesView.vue'
 import ManualView from '@/views/ManualView.vue'
+import VulnerabilitiesView from '@/views/VulnerabilitiesView.vue'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -29,6 +30,11 @@ const router = createRouter({
       path: '/wiadomosci',
       name: 'messages',
       component: MessagesView,
+    },
+    {
+      path: '/podatnosci',
+      name: 'vulnerabilities',
+      component: VulnerabilitiesView,
     },
     {
       path: '/manual',
