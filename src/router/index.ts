@@ -8,6 +8,8 @@ import HistoryView from '@/views/HistoryView.vue'
 import SourcesView from '@/views/SourcesView.vue'
 import SettingsView from '@/views/SettingsView.vue'
 import DetailView from '@/views/DetailView.vue'
+import MessagesView from '@/views/MessagesView.vue'
+import ManualView from '@/views/ManualView.vue'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -22,6 +24,16 @@ const router = createRouter({
       path: '/cve/:id',
       name: 'detail',
       component: DetailView,
+    },
+    {
+      path: '/wiadomosci',
+      name: 'messages',
+      component: MessagesView,
+    },
+    {
+      path: '/manual',
+      name: 'manual',
+      component: ManualView,
     },
     {
       path: '/polska',
