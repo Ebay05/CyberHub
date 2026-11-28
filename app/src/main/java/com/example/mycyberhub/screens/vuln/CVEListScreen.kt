@@ -92,12 +92,12 @@ fun CVEListScreen(
                         horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.spacedBy(12.dp)
                     ) {
-                        Text("Error: $error")
+                        Text("Błąd: $error")
 
                         Button(onClick = {
                             cveViewModel.loadCves()
                         }) {
-                            Text("Retry")
+                            Text("Spróbuj ponownie")
                         }
                     }
                 }
@@ -110,7 +110,7 @@ fun CVEListScreen(
                         .weight(1f),
                     contentAlignment = Alignment.Center
                 ) {
-                    Text("No CVE records found")
+                    Text("Brak wpisów CVE")
                 }
             }
 
@@ -126,11 +126,11 @@ fun CVEListScreen(
 
                         val description = cve.descriptions
                             .firstOrNull { it.lang == "en" }
-                            ?.value ?: "No description available"
+                            ?.value ?: "Brak opisu"
 
                         val cvss = cve.metrics?.cvssMetricV31?.firstOrNull()
                         val score = cvss?.cvssData?.baseScore
-                        val severity = cvss?.cvssData?.baseSeverity ?: "UNKNOWN"
+                        val severity = cvss?.cvssData?.baseSeverity ?: "NIEZNANY"
 
                         val publishedDate = cve.published
                             .take(10)
@@ -215,13 +215,13 @@ fun CVEListScreen(
 
                                     Column {
                                         Text(
-                                            text = "CVSS SCORE",
+                                            text = "WYNIK CVSS",
                                             style = MaterialTheme.typography.labelSmall,
                                             color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5f)
                                         )
 
                                         Text(
-                                            text = score?.toString() ?: "N/A",
+                                            text = score?.toString() ?: "Brak danych",
                                             style = MaterialTheme.typography.titleLarge,
                                             color = severityColor
                                         )
@@ -229,7 +229,7 @@ fun CVEListScreen(
 
                                     Column {
                                         Text(
-                                            text = "PUBLISHED",
+                                            text = "OPUBLIKOWANO",
                                             style = MaterialTheme.typography.labelSmall,
                                             color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5f)
                                         )

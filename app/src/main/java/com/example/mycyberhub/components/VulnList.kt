@@ -27,33 +27,33 @@ data class VulnType(
 
 @Composable
 fun VulnList(
+    onVulnerabilitiesClick: () -> Unit = {},
     onCveClick: () -> Unit
 ) {
 
     val vulnTypeList = listOf(
-        VulnType("CVE", "Implemented"),
-//        VulnType("CWE", "Implemented"),
-//        VulnType("CPE", "Implemented"),
-//        VulnType("CVSS", "Implemented"),
-//        VulnType("KEV", "None"),
-//        VulnType("EPSS", "None"),
-//        VulnType("CAPEC", "None"),
-//        VulnType("ATT&CK", "None"),
-//        VulnType("NVD", "Implemented"),
-//        VulnType("OSV", "None"),
-//        VulnType("GHSA", "None"),
-//        VulnType("CSAF", "None"),
-//        VulnType("VEX", "None"),
-//        VulnType("SSVC", "None"),
-//        VulnType("CERT/CC", "None"),
-//        VulnType("Bugtraq", "None"),
-//        VulnType("Exploit-DB", "None"),
-//        VulnType("OWASP Top 10", "None"),
-//        VulnType("OWASP ASVS", "None"),
-//        VulnType("OWASP WSTG", "None"),
-//        VulnType("SANS CWE Top 25", "None"),
-//        VulnType("Zero-Day", "None"),
-//        VulnType("Vendor Advisories", "None")
+        VulnType("CVE", "Wdrożone"),
+        VulnType("CWE", "Planowane"),
+        VulnType("CPE", "Planowane"),
+        VulnType("CVSS", "Planowane"),
+        VulnType("MITRE ATT&CK", "Wdrożone"),
+        VulnType("OWASP Top 10", "Wdrożone"),
+        VulnType("OWASP ASVS", "Planowane"),
+        VulnType("OWASP WSTG", "Planowane"),
+        VulnType("CAPEC", "Planowane"),
+        VulnType("KEV", "Planowane"),
+        VulnType("EPSS", "Planowane"),
+        VulnType("NVD", "Planowane"),
+        VulnType("OSV", "Planowane"),
+        VulnType("GHSA", "Planowane"),
+        VulnType("CSAF", "Planowane"),
+        VulnType("VEX", "Planowane"),
+        VulnType("SSVC", "Planowane"),
+        VulnType("CERT/CC", "Planowane"),
+        VulnType("Exploit-DB", "Planowane"),
+        VulnType("SANS CWE Top 25", "Planowane"),
+        VulnType("Zero-Day", "Planowane"),
+        VulnType("Vendor Advisories", "Planowane")
     )
     LazyVerticalGrid(
         columns = GridCells.Fixed(1),
@@ -68,9 +68,7 @@ fun VulnList(
                     .fillMaxWidth()
                     .height(100.dp),
                 onClick = {
-                    if (item.name == "CVE") {
-                        onCveClick()
-                    }
+                    if (item.name == "CVE") onCveClick() else onVulnerabilitiesClick()
                 },
                 shape = RoundedCornerShape(20.dp),
                 border = BorderStroke(
@@ -91,6 +89,7 @@ fun VulnList(
                         text = item.name,
                         style = MaterialTheme.typography.titleLarge
                     )
+                    Text(item.status, style = MaterialTheme.typography.labelSmall)
 
                 }
             }

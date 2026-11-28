@@ -3,6 +3,7 @@ package com.example.mycyberhub.components
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.BarChart
 import androidx.compose.material.icons.filled.Book
+import androidx.compose.material.icons.filled.Email
 import androidx.compose.material.icons.filled.BugReport
 import androidx.compose.material.icons.filled.Newspaper
 import androidx.compose.material3.Icon
@@ -22,8 +23,8 @@ fun BottomNav(
     val items = listOf(
         "Dashboard",
         "Podatności",
-        "Wiadomości",
-        "Wprowadzenie"
+        "Aktualności",
+        "Manual"
     )
 
     val icons = listOf(

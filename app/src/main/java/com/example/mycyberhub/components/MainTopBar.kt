@@ -19,9 +19,26 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import com.example.mycyberhub.R
+
+@Composable
+fun CyberHubLogo(modifier: Modifier = Modifier) {
+    Text(
+        text = buildAnnotatedString {
+            withStyle(SpanStyle(color = Color.White, fontWeight = FontWeight.Bold)) { append("Cyber") }
+            withStyle(SpanStyle(color = Color.Cyan, fontWeight = FontWeight.Bold)) { append("Hub") }
+        },
+        style = MaterialTheme.typography.headlineMedium,
+        modifier = modifier
+    )
+}
 
 @Composable
 fun MainTopBar(
@@ -39,10 +56,12 @@ fun MainTopBar(
                 horizontalArrangement = Arrangement.Center,
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Image(
-                    painter = painterResource(id = R.drawable.cyberhub_standard_logo),
-                    contentDescription = "Logo MyCyberHub",
-                    modifier = Modifier.height(64.dp)
+                Text(
+                    text = buildAnnotatedString {
+                        withStyle(SpanStyle(color = Color.White, fontWeight = FontWeight.Bold)) { append("Cyber") }
+                        withStyle(SpanStyle(color = Color.Cyan, fontWeight = FontWeight.Bold)) { append("Hub") }
+                    },
+                    style = MaterialTheme.typography.headlineMedium
                 )
             }
         }

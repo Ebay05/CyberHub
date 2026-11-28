@@ -17,7 +17,8 @@ data class Cve(
     val published: String,
     val descriptions: List<CveDescription> = emptyList(),
     val metrics: CveMetrics? = null,
-    val weaknesses: List<CveWeakness> = emptyList()
+    val weaknesses: List<CveWeakness> = emptyList(),
+    val officialName: String? = null
 )
 
 data class CveDescription(
